@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle custom scrollbars for ledger tables */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 113, 108, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 113, 108, 0.55);
+  }
+}
+
+@layer components {
+  .ledger-card {
+    @apply rounded-lg border border-foundry-border bg-foundry-surface shadow-ledger dark:border-foundry-graphite-border dark:bg-foundry-graphite;
+  }
+  .ledger-input {
+    @apply w-full rounded-md border border-foundry-border-strong bg-white px-3 py-2 text-sm text-foundry-ink placeholder:text-foundry-muted focus:border-copper-500 focus:outline-none focus:ring-2 focus:ring-copper-500/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-foundry-graphite-border dark:bg-foundry-charcoal dark:text-[#EDEBE8] dark:focus:border-copper-400;
+  }
+  .ledger-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-copper-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-copper-700 focus:outline-none focus:ring-2 focus:ring-copper-500/40 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-copper-500 dark:hover:bg-copper-400 dark:text-foundry-charcoal;
+  }
+  .ledger-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-foundry-border-strong bg-white px-3 py-2 text-sm font-medium text-foundry-ink-secondary shadow-sm transition hover:bg-foundry-elevated focus:outline-none focus:ring-2 focus:ring-copper-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:border-foundry-graphite-border dark:bg-foundry-graphite-elevated dark:text-[#EDEBE8] dark:hover:bg-[#342F2C];
+  }
+  .ledger-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-rose-600 px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500/30 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .ledger-th {
+    @apply whitespace-nowrap px-3.5 py-2.5 text-left text-[11px] font-semibold uppercase tracking-wider text-foundry-muted dark:text-[#9E9791];
+  }
+  .ledger-td {
+    @apply px-3.5 py-2.5 text-sm text-foundry-ink dark:text-[#EDEBE8];
+  }
+}
+
+/* Print Styles for Challans, Invoices, Batch Sheets & Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  aside,
+  header,
+  nav {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+}
